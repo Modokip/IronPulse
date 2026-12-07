@@ -1,0 +1,1072 @@
+/* ==========================================================
+   Iron Pulse Gym · Hoja de estilos (versión minimalista)
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap');
+
+/* ---------- Variables de color (tema claro y oscuro) ---------- */
+:root {
+    --a: #1F3864;
+    --o: #E8590C;
+    --bg: #fbfcfe;
+    --t: #14213d;
+    --c: #f1f4fa;
+    --bd: #e1e6f0;
+    --r: 22px;
+    --sombra: 0 10px 30px -12px rgba(20, 33, 61, .18);
+}
+
+:root[data-t=d] {
+    --bg: #0c1322;
+    --t: #e8ecf5;
+    --c: #141e36;
+    --bd: #25345a;
+    --sombra: 0 10px 30px -12px rgba(0, 0, 0, .6);
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.65 'Manrope', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--t);
+}
+
+.in {
+    max-width: 1080px;
+    margin: auto;
+    padding: 72px 22px;
+}
+
+.alt {
+    background: var(--c);
+}
+
+h1 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    margin: 0 0 16px;
+}
+
+h2 {
+    font-size: 2rem;
+    letter-spacing: -.02em;
+    margin: 0 0 8px;
+}
+
+h3 {
+    margin: 0 0 6px;
+}
+
+.lead {
+    max-width: 60ch;
+    opacity: .85;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--o);
+    outline-offset: 2px;
+}
+
+/* ---------- Barra de navegación ---------- */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 24px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--bd);
+}
+
+.nav a {
+    color: var(--t);
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: 500;
+    font-size: .95rem;
+}
+
+.nav a:hover {
+    color: var(--o);
+}
+
+.nav .logo {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.logo b {
+    color: var(--o);
+}
+
+.nav button {
+    background: var(--c);
+    border: 0;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    color: var(--t);
+    cursor: pointer;
+    margin-left: 14px;
+}
+
+.nav nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav .on {
+    color: var(--o);
+}
+
+/* ---------- Portada (hero) ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .in {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 30px;
+    align-items: center;
+    padding: 90px 22px 70px;
+}
+
+.hero-txt > * {
+    animation: sube .8s both;
+}
+
+.hero-txt > :nth-child(2) {
+    animation-delay: .12s;
+}
+
+.hero-txt > :nth-child(3) {
+    animation-delay: .24s;
+}
+
+.hero-txt > :nth-child(4) {
+    animation-delay: .36s;
+}
+
+.hero-img {
+    position: relative;
+    animation: sube 1s .2s both;
+}
+
+.hero-img svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.hero-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 40% 60% 55% 45%;
+}
+
+.orbita {
+    transform-origin: 200px 200px;
+    animation: gira 30s linear infinite;
+}
+
+.barra-pesas {
+    transform-origin: 200px 200px;
+    animation: balanceo 5s ease-in-out infinite;
+}
+
+.ecg {
+    fill: none;
+    stroke: var(--o);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 700;
+    animation: ecg 3.2s ease-in-out infinite;
+}
+
+.latido {
+    transform-origin: 200px 200px;
+    animation: latido 1.2s ease-in-out infinite;
+}
+
+.cinta {
+    overflow: hidden;
+    border-block: 1px solid var(--bd);
+    white-space: nowrap;
+    padding: 16px 0;
+}
+
+.cinta div {
+    display: inline-block;
+    animation: cinta 28s linear infinite;
+    font-weight: 800;
+    font-size: 1.3rem;
+    opacity: .55;
+}
+
+.cinta span {
+    margin: 0 26px;
+}
+
+@keyframes sube {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+@keyframes gira {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes balanceo {
+    50% {
+        transform: rotate(-8deg);
+    }
+}
+
+@keyframes ecg {
+    0% {
+        stroke-dashoffset: 700;
+    }
+    60%, 100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes latido {
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes cinta {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Botones redondeados ---------- */
+.btn {
+    display: inline-block;
+    background: var(--o);
+    color: #fff;
+    border: 2px solid var(--o);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -8px var(--o);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn.sec {
+    background: transparent;
+    color: var(--t);
+    border-color: var(--bd);
+    box-shadow: none;
+}
+
+.btn.sec:hover {
+    border-color: var(--o);
+}
+
+.btn.on {
+    background: var(--o);
+    color: #fff;
+    border-color: var(--o);
+}
+
+.btn.sm {
+    padding: 4px 14px;
+    font-size: .85rem;
+}
+
+.acc {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 26px 0;
+}
+
+/* ---------- Estadísticas ---------- */
+.stats {
+    display: flex;
+    gap: 34px;
+    flex-wrap: wrap;
+}
+
+.stats b {
+    display: block;
+    font-size: 2.2rem;
+    color: var(--o);
+}
+
+/* ---------- Rejilla y tarjetas ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.card {
+    background: var(--c);
+    border: 1px solid var(--bd);
+    border-radius: var(--r);
+    padding: 22px;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+}
+
+.alt .card {
+    background: var(--bg);
+}
+
+.tag {
+    background: color-mix(in srgb, var(--o) 14%, transparent);
+    color: var(--o);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* ---------- Retratos ilustrados de entrenadores ---------- */
+.foto {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--c1), var(--c2));
+    margin-bottom: 14px;
+}
+
+.foto svg,
+.foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.card:hover .foto svg,
+.card:hover .foto img {
+    transform: scale(1.06);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--a);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    flex: none;
+}
+
+/* ---------- Filtros y columnas ---------- */
+.fil {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+}
+
+/* ---------- Formularios ---------- */
+label {
+    display: block;
+    font-weight: 700;
+    font-size: .88rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 16px;
+    margin-top: 5px;
+    border: 1px solid var(--bd);
+    border-radius: 999px;
+    font: inherit;
+    background: var(--bg);
+    color: var(--t);
+}
+
+.chk {
+    margin: 14px 0;
+    font-weight: 400;
+}
+
+.chk input {
+    width: auto;
+}
+
+.error {
+    color: #c0182b;
+    min-height: 1.3em;
+    font-weight: 700;
+}
+
+.ok {
+    background: var(--c);
+    border-left: 5px solid var(--o);
+    padding: 16px 20px;
+    margin-top: 18px;
+    border-radius: 14px;
+}
+
+/* ---------- Calendario mensual ---------- */
+.cal {
+    background: var(--c);
+    border: 1px solid var(--bd);
+    border-radius: var(--r);
+    padding: 18px;
+    max-width: 380px;
+}
+
+.cal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.cal-top button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--t);
+    cursor: pointer;
+}
+
+.cal-top button:hover {
+    background: var(--o);
+    color: #fff;
+}
+
+.cal-sem,
+.cal-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.cal-sem span {
+    font-size: .75rem;
+    opacity: .6;
+    font-weight: 700;
+}
+
+.dia {
+    position: relative;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--t);
+    font: inherit;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.dia:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--o) 20%, transparent);
+}
+
+.dia:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+.dia.hoy {
+    box-shadow: inset 0 0 0 2px var(--a);
+}
+
+.dia.sel {
+    background: var(--o);
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.dia i {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 99px;
+    background: var(--a);
+    color: #fff;
+    font: 700 .65rem/16px 'Manrope', sans-serif;
+    font-style: normal;
+}
+
+/* ---------- Horas como botones ---------- */
+.horas {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+/* ---------- Detalles, pie de página ---------- */
+details {
+    margin-top: 14px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    padding: 26px;
+    border-top: 1px solid var(--bd);
+    font-size: .9rem;
+    opacity: .8;
+}
+
+footer a {
+    color: var(--o);
+}
+
+/* ---------- Notificación (toast) ---------- */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%, 30px);
+    background: #14213d;
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: .3s;
+    z-index: 20;
+}
+
+#toast.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- Tablas y barras de acción ---------- */
+.bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    margin: 10px 0;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--bd);
+    padding: 10px 8px;
+    text-align: left;
+}
+
+.tw {
+    overflow-x: auto;
+}
+
+/* ---------- Animación de aparición al hacer scroll ---------- */
+.rv {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s, transform .7s;
+}
+
+.rv.v {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .rv {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .hero .in {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Listas y textos auxiliares ---------- */
+ul {
+    padding-left: 18px;
+}
+
+h4 {
+    margin: 0 0 4px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+}
+
+.price {
+    font-size: 1.8rem;
+    color: var(--o);
+    font-weight: 800;
+}
+
+.mini {
+    font-size: .85rem;
+    opacity: .75;
+}
+
+.big {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--o);
+    display: block;
+    line-height: 1.2;
+}
+
+.mt {
+    margin-top: 22px;
+}
+
+.narrow {
+    max-width: 580px;
+}
+
+.pg {
+    min-height: 70vh;
+}
+
+#pl {
+    align-items: start;
+}
+
+/* ---------- Panel de administración ---------- */
+.paneles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.panel {
+    background: var(--c);
+    border: 1px solid var(--bd);
+    border-radius: var(--r);
+    padding: 22px;
+}
+
+.panel h3 {
+    font-size: 1rem;
+}
+
+.grafico {
+    width: 100%;
+    height: auto;
+}
+
+.col-g {
+    transform-origin: bottom;
+    transform-box: fill-box;
+    animation: crece .9s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.col-g:hover {
+    fill: var(--a);
+}
+
+.donut circle {
+    transition: stroke-dasharray 1s;
+}
+
+@keyframes crece {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+.leyenda {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: .85rem;
+    margin-top: 8px;
+}
+
+.leyenda i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--bd);
+    flex-wrap: wrap;
+}
+
+.fila .grow {
+    flex: 1;
+    min-width: 150px;
+}
+
+.fila select {
+    width: auto;
+    padding: 6px 14px;
+    font-size: .85rem;
+}
+
+.chip {
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: .78rem;
+    font-weight: 700;
+    background: var(--bd);
+}
+
+.chip.v {
+    background: #d3f3df;
+    color: #11633a;
+}
+
+.chip.n {
+    background: #ffe5d2;
+    color: #a2400a;
+}
+
+.chip.r {
+    background: #fcd9de;
+    color: #9a1426;
+}
+
+.prog {
+    width: 90px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--bd);
+    overflow: hidden;
+}
+
+.prog i {
+    display: block;
+    height: 100%;
+    background: var(--o);
+    border-radius: 99px;
+    transition: width 1s;
+}
+
+.dos-col {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 760px) {
+    .dos-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+   Extensión: mismo lenguaje visual del inicio en TODAS las páginas
+   ========================================================== */
+[hidden] {
+    display: none !important;
+}
+
+/* Entrada escalonada del contenido de las páginas interiores */
+.pg > .in > *:not(.card):not(.panel):not(.cal) {
+    animation: sube .7s both;
+}
+
+.pg > .in > :nth-child(2) { animation-delay: .08s; }
+.pg > .in > :nth-child(3) { animation-delay: .16s; }
+.pg > .in > :nth-child(4) { animation-delay: .24s; }
+.pg > .in > :nth-child(5) { animation-delay: .32s; }
+.pg > .in > :nth-child(n+6) { animation-delay: .4s; }
+
+/* Subrayado naranja animado bajo el título principal */
+.pg > .in > h2:first-child::after,
+.pg > .in > .bar:first-child h2::after {
+    content: '';
+    display: block;
+    width: 52px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 99px;
+    background: var(--o);
+    animation: barra .9s .25s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes barra {
+    from { width: 0; }
+}
+
+/* Fondo suave con destello naranja, igual que la portada */
+.pg {
+    background:
+        radial-gradient(520px 260px at 92% -40px, color-mix(in srgb, var(--o) 12%, transparent), transparent 70%);
+}
+
+/* Formularios en tarjeta */
+form.panel,
+.panel.form {
+    margin-top: 18px;
+}
+
+input,
+select {
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:hover,
+select:hover {
+    border-color: color-mix(in srgb, var(--o) 55%, var(--bd));
+}
+
+input:focus,
+select:focus {
+    border-color: var(--o);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--o) 16%, transparent);
+}
+
+input[type=checkbox] {
+    accent-color: var(--o);
+    margin: 0 6px 0 0;
+}
+
+.btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn.sec.on {
+    background: var(--o);
+    color: #fff;
+    border-color: var(--o);
+}
+
+/* Planes: tarjeta destacada */
+.card.dest {
+    border-color: var(--o);
+    box-shadow: var(--sombra);
+}
+
+.card.dest .tag {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.card ul {
+    margin: 10px 0 18px;
+}
+
+.card li {
+    margin-bottom: 4px;
+}
+
+/* Tablas redondeadas y con hover */
+.tw {
+    border: 1px solid var(--bd);
+    border-radius: var(--r);
+    background: var(--c);
+}
+
+.tw table {
+    margin: 0;
+}
+
+.tw th {
+    font-size: .74rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    opacity: .65;
+    white-space: nowrap;
+}
+
+.tw th,
+.tw td {
+    padding: 12px 14px;
+}
+
+.tw tr:last-child td {
+    border-bottom: 0;
+}
+
+.tw tr {
+    transition: background .2s;
+}
+
+.tw tr:hover td {
+    background: color-mix(in srgb, var(--o) 6%, transparent);
+}
+
+.tw select {
+    width: auto;
+    padding: 6px 14px;
+    font-size: .85rem;
+    margin-top: 0;
+}
+
+/* Horario del entrenador */
+.slot {
+    text-align: center;
+    font-size: .8rem;
+    white-space: nowrap;
+    opacity: .55;
+}
+
+.slot.x {
+    opacity: 1;
+    font-weight: 700;
+    color: var(--o);
+    background: color-mix(in srgb, var(--o) 12%, transparent);
+}
+
+/* Filas con aparición escalonada */
+.fila {
+    transition: background .2s;
+    animation: sube .5s both;
+}
+
+.fila:hover {
+    background: color-mix(in srgb, var(--o) 5%, transparent);
+}
+
+.fila:nth-child(2) { animation-delay: .04s; }
+.fila:nth-child(3) { animation-delay: .08s; }
+.fila:nth-child(4) { animation-delay: .12s; }
+.fila:nth-child(5) { animation-delay: .16s; }
+.fila:nth-child(n+6) { animation-delay: .2s; }
+
+/* Horas como botones */
+.horas .btn {
+    padding: 6px 16px;
+    font-size: .88rem;
+}
+
+.cols {
+    margin-top: 6px;
+}
+
+/* Barra de vigencia dentro de tarjetas */
+.card .prog {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.card > b:first-child {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    opacity: .65;
+}
+
+.card .btn {
+    margin-top: 10px;
+}
+
+/* Nutrición: metas */
+.meta-num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--o) 14%, transparent);
+    color: var(--o);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.card.hidden-card {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .nav a {
+        margin-left: 12px;
+    }
+
+    .in {
+        padding: 48px 18px;
+    }
+}
